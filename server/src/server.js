@@ -1,3 +1,4 @@
+import dns from "dns";
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
@@ -6,6 +7,12 @@ import mongoose from "mongoose";
 import authRoutes from "./routes/authRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
+
+// ===============================
+// DNS
+// ===============================
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 dotenv.config();
 
@@ -53,6 +60,7 @@ async function connectDB() {
 
     if (mongoose.connection.readyState === 0) {
       await mongoose.connect(process.env.MONGO_URI);
+
       console.log("MongoDB connected successfully");
     }
   } catch (error) {
